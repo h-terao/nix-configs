@@ -20,7 +20,8 @@ delib.module {
         username = user.name;
         # If you don't need Nix-Darwin, or if you're using it exclusively,
         # you can keep the string here instead of the condition.
-        homeDirectory = if pkgs.stdenv.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
+        homeDirectory =
+          if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
       };
     };
 }
