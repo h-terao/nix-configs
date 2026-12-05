@@ -10,7 +10,10 @@ delib.module {
   home.ifEnabled = {
     programs.gh = {
       enable = true;
-      extensions = [ pkgs.gh-stack ];
+      extensions = [
+        pkgs.gh-actions-lock
+        pkgs.gh-stack
+      ];
     };
   };
 }
