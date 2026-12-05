@@ -24,7 +24,6 @@ delib.module {
       security.tpm2.tctiEnvironment.enable = true;
 
       # Enable TPM2 for initrd
-      boot.initrd.systemd.enable = true;
       boot.initrd.systemd.tpm2.enable = true;
       boot.initrd.luks.devices = lib.optionalAttrs (cfg.luksDeviceName != null) {
         ${cfg.luksDeviceName}.crypttabExtraOpts = [

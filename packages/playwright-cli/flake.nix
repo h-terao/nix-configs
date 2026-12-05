@@ -34,34 +34,26 @@
           # lib.fakeHash and read the "got:" line from the build failure.
           browserSpecs = {
             chromium = {
-              revision = "1232";
-              browserVersion = "151.0.7922.10";
-              hash = "sha256-q7eQ0T20DNi7qsjnZjQo3HoC3QYRIHFPmOHLoah3lA4=";
+              revision = "1255";
+              browserVersion = "159.0.8154.6";
+              hash = "sha256-Gddc4+P4EfMzyIYeS4mTFXaXEqIuwCW1Ko17/Mnzmfk=";
             };
             chromium-headless-shell = {
-              revision = "1232";
-              browserVersion = "151.0.7922.10";
-              hash = "sha256-EjS+lYIjjZvzMAMHCtdEbDGmmFHCFXdAuT2b76+HRwQ=";
+              revision = "1255";
+              browserVersion = "159.0.8154.6";
+              hash = "sha256-pcaNqbYfyrcgiDvpZJKSpVzF1byesfwDzJBNk5Srh9Q=";
             };
             firefox = {
-              revision = "1534";
-              hash = "sha256-TXMn4abtutyNGnYExee30qkRpLQxqRzPDFJx6aYthr0=";
+              revision = "1578";
+              hash = "sha256-3KBmTfy1hNWP/QcXb17gF+4l3bnpOjW6044+iM2cOz8=";
             };
             webkit = {
-              revision = "2327";
-              hash = "sha256-XCCZscjk1o5d2rRDL4PMhgHIXuXJAUG1lQ8m8PmUGTc=";
-              # webkit-2327 links against these; nixpkgs 26.05's webkit.nix was written
-              # for an older build and omits them, so autoPatchelf fails on
-              # libbacktrace.so.0 / libenchant-2.so.2. Already present on unstable, where
-              # the extra entries are inert.
-              extraBuildInputs = with pkgs; [
-                libbacktrace
-                enchant
-              ];
+              revision = "2395";
+              hash = "sha256-WmUs0EzvUlQcXEO+sQN4vUpqSvSw0hhglgLt8qjYpHk=";
             };
             ffmpeg = {
-              revision = "1011";
-              hash = "sha256-AWTiui+ccKHxsIaQSgc5gWCJT5gYwIWzAEqSuKgVqZU=";
+              revision = "1013";
+              hash = "sha256-5+WbgtmcKkTaSurejqzkkglNI/0dW7ePxbltOeCiakI=";
             };
           };
 
@@ -103,15 +95,15 @@
         in
         pkgs.buildNpmPackage rec {
           pname = "playwright-cli";
-          version = "0.1.17";
+          version = "0.1.25";
 
           src = pkgs.fetchFromGitHub {
             owner = "microsoft";
             repo = "playwright-cli";
             rev = "v${version}";
-            hash = "sha256-tc/2Qck3mm6BqWTu2lvvfsM0/BHO/Z0ZvCdFZ7QQqKI=";
+            hash = "sha256-WCtATa/1WKl7XJxvgrbgslKdH0vh4Bf/p6VX3nGC9rQ=";
           };
-          npmDepsHash = "sha256-u44jWprmr3RdzB3aDL3K0ShT5lLxr175z3C8pN43YFA=";
+          npmDepsHash = "sha256-sewzAMYMgoJTIwK/Jlejhlxh3dyozlAzfD2czioCWAo=";
 
           nativeBuildInputs = [ pkgs.makeWrapper ];
           env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
