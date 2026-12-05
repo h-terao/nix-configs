@@ -7,6 +7,25 @@ args@{
   ...
 }:
 let
+  scriptedInitrdTogglePath = [
+    "boot"
+    "initrd"
+    "systemd"
+    "enable"
+  ];
+
+  withoutScriptedInitrdToggle =
+    upstreamConfig:
+    if lib.hasAttrByPath scriptedInitrdTogglePath upstreamConfig then
+      lib.updateManyAttrsByPath [
+        {
+          path = lib.init scriptedInitrdTogglePath;
+          update = systemd: builtins.removeAttrs systemd [ (lib.last scriptedInitrdTogglePath) ];
+        }
+      ] upstreamConfig
+    else
+      upstreamConfig;
+
   # Upstream has no enable option. Gate its config and imported profiles
   # (including qemu-guest), while keeping option declarations unconditional.
   withAvfEnable =
@@ -18,7 +37,7 @@ let
       imports = map withAvfEnable (upstream.imports or [ ]);
       options = upstream.options or { };
       config = lib.mkIf config.avf.enable (
-        upstream.config or (builtins.removeAttrs upstream [ "imports" ])
+        withoutScriptedInitrdToggle (upstream.config or (builtins.removeAttrs upstream [ "imports" ]))
       );
     };
 in
