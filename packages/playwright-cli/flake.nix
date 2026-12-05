@@ -50,14 +50,6 @@
             webkit = {
               revision = "2327";
               hash = "sha256-XCCZscjk1o5d2rRDL4PMhgHIXuXJAUG1lQ8m8PmUGTc=";
-              # webkit-2327 links against these; nixpkgs 26.05's webkit.nix was written
-              # for an older build and omits them, so autoPatchelf fails on
-              # libbacktrace.so.0 / libenchant-2.so.2. Already present on unstable, where
-              # the extra entries are inert.
-              extraBuildInputs = with pkgs; [
-                libbacktrace
-                enchant
-              ];
             };
             ffmpeg = {
               revision = "1011";
