@@ -36,7 +36,7 @@ delib.module {
         enableUpdateCheck = false;
         enableExtensionUpdateCheck = false;
         userSettings = {
-          "extensions.autoUpdate" = false;
+          "extensions.autoUpdate" = "off";
           "workbench.colorTheme" = "Ra Spring";
           "editor.fontFamily" = "'PlemolJP', 'NotoMono Nerd Font'";
           "editor.fontSize" = 18;
