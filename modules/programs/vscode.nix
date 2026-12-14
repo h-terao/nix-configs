@@ -61,6 +61,7 @@ delib.module {
             anthropic.claude-code
             vitest.explorer
             oven.bun-vscode
+            informal.quint-vscode
             # Python
             ms-python.python
             # Deno
