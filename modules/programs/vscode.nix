@@ -64,8 +64,6 @@ delib.module {
             informal.quint-vscode
             # Python
             ms-python.python
-            # Deno
-            denoland.vscode-deno
             # ms-python.vscode-pylance
             charliermarsh.ruff
             # Nix
