@@ -66,6 +66,7 @@ delib.module {
             ms-python.python
             # ms-python.vscode-pylance
             charliermarsh.ruff
+            astral-sh.ty
             # Nix
             jnoortheen.nix-ide
           ])
